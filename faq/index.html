@@ -96,6 +96,15 @@
   <h3>Where do the backups go?</h3>
   <p>Scheduled backups go to <strong>Downloads\Chat Preserver</strong> unless you chose a folder yourself. Inside are "ChatGPT backup", "Claude backup" and a page, "Chat Preserver backups.html", that searches the files of both. If you pick your own folder, pick the same one for both accounts (the one that holds them, not one of them) and you get the same page there.</p>
 
+  <h3 id="room">It says "Not enough room in the browser for this backup". What should I do?</h3>
+  <p>A backup into Downloads\Chat Preserver is built inside the browser first and then copied into Downloads, so the browser has to give Chat Preserver enough room for it. Each browser limits how much one website may store, and the message shows how much is left. It is not your disk's free space: you can have plenty of disk and still see it.</p>
+  <ul>
+    <li><strong>Easiest:</strong> choose <strong>A folder I pick</strong> and pick a folder with plenty of space (another drive is fine). The backup is then written straight into that folder, so the browser's limit doesn't apply. Scheduled backups into a folder you pick need one click to allow the folder each time.</li>
+    <li>Or free some disk space and try again. When your disk is nearly full, that raises the browser's limit too.</li>
+    <li>You can also press <strong>Back up anyway</strong>. A small account may fit. But if the browser runs out of room part-way, it can clear the unfinished backup, and you would have to start again.</li>
+  </ul>
+  <p>If a backup already running gets close to the limit, it stops by itself with "The browser is almost out of room" before anything is lost. Switch to a folder you pick, or free some space, and the next backup continues.</p>
+
   <h3>Does Chat Preserver ever delete files from my Downloads folder?</h3>
   <p>No. It only adds new and changed files there. Old versions stay until you delete them yourself.</p>
 
