@@ -62,7 +62,7 @@
   <h2 id="network">What it contacts</h2>
   <ul>
     <li><strong>ChatGPT and Claude,</strong> to read the chats, projects and files being saved. It doesn't send messages, or change or delete anything in the account.</li>
-    <li><strong>ExtensionPay,</strong> with a random ID for that copy of the extension, to ask whether it has Pro. If the person buys or restores Pro, that ID is linked to the email they enter. Stripe handles card payments. No chat content is included.</li>
+    <li><strong>ExtensionPay,</strong> with a random ID for that copy of the extension, to ask whether it has Pro. If the person buys or restores Pro, that ID is linked to the email they enter. Stripe handles card payments. No chat content or ChatGPT or Claude sign-in details are included, and ExtensionPay's code doesn't run in ChatGPT or Claude pages.</li>
   </ul>
   <p>There is no Chat Preserver server that receives chats, so we can't see or recover them.</p>
 
@@ -72,7 +72,11 @@
     <li><strong>Downloads\Chat Preserver:</strong> this is the default for scheduled backups. The browser also keeps a second, working copy of the backup in its private storage for chatgpt.com or claude.ai, so that later backups save only what changed.</li>
   </ul>
   <p>The saved files are ordinary files and aren't encrypted by Chat Preserver. They are protected by whatever protects that computer or folder, such as disk encryption and access controls. If the folder syncs to a cloud service, the files go there too.</p>
-  <p>Sign-in tokens and cookies are used only while saving and aren't written to the backup.</p>
+  <p>To load the chats, the saving code uses the person's current sign-in token in memory. Tokens and cookies aren't written to the backup.</p>
+
+  <h2 id="reader">Opening a saved chat</h2>
+  <p>Each chat has an offline reader, which is one HTML file that loads nothing from the internet. HTML code written in a chat message is shown as text and isn't run. Some ChatGPT chats include interactive elements. Those run in a sandboxed frame that can't make network requests or read the rest of the page.</p>
+  <p>Files saved from a chat are kept as they were, including any scripts, macros or web pages. Treat them like any other download, and let your usual antivirus scan them.</p>
 
   <h2 id="remove">How to remove everything</h2>
   <ol>
@@ -85,11 +89,18 @@
   <ul>
     <li>Decide whether your policy allows ChatGPT or Claude chats to be saved outside the workspace. Once saved, a copy isn't covered by the workspace's retention or deletion settings.</li>
     <li>Choose where backups may go: a work computer, or storage your organization provides.</li>
-    <li>Try the free version on one chat that isn't sensitive. It saves messages, not files.</li>
+    <li>Check how your data loss prevention (DLP) tools treat a browser saving files. We haven't tested Chat Preserver with any DLP product.</li>
   </ul>
+  <p><strong>A small trial we'd suggest:</strong></p>
+  <ol>
+    <li>Use the free version on one chat that isn't sensitive. It saves messages, not files.</li>
+    <li>With Pro, save one project that isn't sensitive, then open the files and compare them with the originals.</li>
+    <li>Try a whole account last. ChatGPT limits how fast chats can be read, so a first backup can take hours. An account with about 190 chats took us several.</li>
+  </ol>
   <p>Chat Preserver has been used on ChatGPT Enterprise. We haven't yet tested ChatGPT Business or Edu, or Claude Team or Enterprise.</p>
 
-  <h2 id="ids">Extension IDs and links</h2>
+  <h2 id="ids">Allowing it by policy</h2>
+  <p>If your organization blocks extensions by default, you can allow this one by its ID with the ExtensionSettings policy in <a href="https://support.google.com/chrome/a/answer/9867568?hl=en">Chrome</a> or <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-manage-extensions-ref-guide">Edge</a>. If you also block extensions by permission, check your list against the table above. We don't offer a separate installer, so it comes only from the two stores.</p>
   <ul>
     <li>Chrome: <code>lnanhkpmopngcncfocjbonpcolkplkpj</code> (<a href="https://chromewebstore.google.com/detail/lnanhkpmopngcncfocjbonpcolkplkpj">Chrome Web Store</a>)</li>
     <li>Edge: <code>ndkpbcppocceaidgeeogmkhkhfbmdhgp</code> (<a href="https://microsoftedge.microsoft.com/addons/detail/ndkpbcppocceaidgeeogmkhkhfbmdhgp">Edge Add-ons</a>)</li>
