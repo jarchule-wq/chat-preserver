@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>For your IT team: Chat Preserver permissions and data handling</title>
+<meta name="description" content="What Chat Preserver 3.0.2 can access, why it needs each browser permission, what it contacts, where it keeps chats, and how to remove everything.">
+<link rel="canonical" href="https://chatpreserver.com/it/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat Preserver">
+<meta property="og:title" content="For your IT team: Chat Preserver permissions and data handling">
+<meta property="og:description" content="What Chat Preserver 3.0.2 can access, why it needs each browser permission, what it contacts, where it keeps chats, and how to remove everything.">
+<meta property="og:url" content="https://chatpreserver.com/it/">
+<meta property="og:image" content="https://chatpreserver.com/social.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Chat Preserver: Back up your ChatGPT and Claude chats and files.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chatpreserver">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="faq">
+  <header class="top"><a href="../"><img src="../icon.svg" alt=""></a><a href="../">Chat Preserver</a></header>
+
+  <h1 style="margin-top:32px">For your IT team</h1>
+  <p class="sub" style="margin-bottom:20px">What Chat Preserver can access, why, and where the data goes.</p>
+
+  <p>Chat Preserver is a Chrome and Edge extension that saves a person's own ChatGPT and Claude chats, projects and files to their computer. Chats aren't sent to us or to any other service. This page describes version 3.0.2, released December 2026.</p>
+
+  <h2 id="summary">In short</h2>
+  <ul>
+    <li><strong>Access:</strong> only what the signed-in person can already open. It uses their existing browser sign-in and doesn't ask for a password.</li>
+    <li><strong>When it runs:</strong> when the person clicks its button, or at a backup time they turned on.</li>
+    <li><strong>Network:</strong> ChatGPT, Claude and the file addresses they provide, plus ExtensionPay to check for a Pro purchase.</li>
+    <li><strong>Analytics and tracking:</strong> none.</li>
+    <li><strong>Remote code:</strong> none. All of its code is in the store package. The code is minified.</li>
+    <li><strong>Independent security review:</strong> not yet. Chat Preserver was first published in October 2026.</li>
+  </ul>
+
+  <h2 id="permissions">Every permission, and why</h2>
+  <p>These are all the permissions in the 3.0.2 package. You can compare them with <code>manifest.json</code> in the installed extension.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Permission</th><th>What it's used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>activeTab</code></td><td>Reaching the ChatGPT or Claude tab when the person clicks the button.</td></tr>
+      <tr><td><code>scripting</code></td><td>Running the saving code, which ships in the package, inside the ChatGPT or Claude page.</td></tr>
+      <tr><td><code>storage</code></td><td>Keeping settings, the backup schedule, Pro status and a list of backed-up file names for search, on this computer.</td></tr>
+      <tr><td><code>alarms</code></td><td>Starting a scheduled backup at the chosen time.</td></tr>
+      <tr><td><code>notifications</code></td><td>Saying that a backup finished or paused, or needs a click.</td></tr>
+      <tr><td><code>downloads</code></td><td>Saving scheduled backups into Downloads\Chat Preserver. It also saves tiny test files there to check that the backup is still in place, and deletes those test files right away. It doesn't delete saved chats from Downloads.</td></tr>
+      <tr><td><code>downloads.ui</code></td><td>Hiding the browser's download pop-up while a backup copies its files, then turning it back on.</td></tr>
+      <tr><td><code>https://chatgpt.com/*</code><br><code>https://claude.ai/*</code></td><td>Running scheduled backups, when nobody is there to click.</td></tr>
+      <tr><td><code>https://*.frame.claudeusercontent.com/*</code></td><td>Reading the pages and Docs that Claude shows in a frame, so they're saved too.</td></tr>
+      <tr><td><code>https://extensionpay.com/*</code></td><td>Checking for a Pro purchase, and running ExtensionPay's script on its own payment and sign-in pages.</td></tr>
+    </tbody>
+  </table></div>
+  <p>It doesn't ask for access to all websites, browsing history, cookies or the clipboard.</p>
+
+  <h2 id="network">What it contacts</h2>
+  <ul>
+    <li><strong>ChatGPT and Claude,</strong> to read the chats, projects and files being saved. It doesn't send messages, or change or delete anything in the account.</li>
+    <li><strong>ExtensionPay,</strong> with a random ID for that copy of the extension, to ask whether it has Pro. If the person buys or restores Pro, that ID is linked to the email they enter. Stripe handles card payments. No chat content is included.</li>
+  </ul>
+  <p>There is no Chat Preserver server that receives chats, so we can't see or recover them.</p>
+
+  <h2 id="data">Where the chats are kept</h2>
+  <ul>
+    <li><strong>A folder the person picks:</strong> the chats are written straight there.</li>
+    <li><strong>Downloads\Chat Preserver:</strong> this is the default for scheduled backups. The browser also keeps a second, working copy of the backup in its private storage for chatgpt.com or claude.ai, so that later backups save only what changed.</li>
+  </ul>
+  <p>The saved files are ordinary files and aren't encrypted by Chat Preserver. They are protected by whatever protects that computer or folder, such as disk encryption and access controls. If the folder syncs to a cloud service, the files go there too.</p>
+  <p>Sign-in tokens and cookies are used only while saving and aren't written to the backup.</p>
+
+  <h2 id="remove">How to remove everything</h2>
+  <ol>
+    <li>Remove the extension from the browser.</li>
+    <li>Delete the backup folder.</li>
+    <li>If backups went to Downloads, clear the browser's site data for chatgpt.com and claude.ai. This removes the working copy, and signs the person out of those sites. Removing the extension alone doesn't do it.</li>
+  </ol>
+
+  <h2 id="decide">Before you allow it</h2>
+  <ul>
+    <li>Decide whether your policy allows ChatGPT or Claude chats to be saved outside the workspace. Once saved, a copy isn't covered by the workspace's retention or deletion settings.</li>
+    <li>Choose where backups may go: a work computer, or storage your organization provides.</li>
+    <li>Try the free version on one chat that isn't sensitive. It saves messages, not files.</li>
+  </ul>
+  <p>Chat Preserver has been used on ChatGPT Enterprise. We haven't yet tested ChatGPT Business or Edu, or Claude Team or Enterprise.</p>
+
+  <h2 id="ids">Extension IDs and links</h2>
+  <ul>
+    <li>Chrome: <code>lnanhkpmopngcncfocjbonpcolkplkpj</code> (<a href="https://chromewebstore.google.com/detail/lnanhkpmopngcncfocjbonpcolkplkpj">Chrome Web Store</a>)</li>
+    <li>Edge: <code>ndkpbcppocceaidgeeogmkhkhfbmdhgp</code> (<a href="https://microsoftedge.microsoft.com/addons/detail/ndkpbcppocceaidgeeogmkhkhfbmdhgp">Edge Add-ons</a>)</li>
+    <li><a href="../privacy/">Privacy policy</a>, <a href="../terms/">terms</a> and <a href="../faq/#work">work account questions</a></li>
+  </ul>
+  <p>Questions, or a security concern? Email <a href="mailto:support@chatpreserver.com">support@chatpreserver.com</a>.</p>
+
+  <footer>
+    <p><a href="../">Home</a> · <a href="../pricing/">Pricing</a> · <a href="../faq/">FAQ</a> · <a href="../whats-new/">What's new</a> · <a href="../compare/">Compare</a> · <a href="../refunds/">Refunds</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · Contact: <a href="mailto:support@chatpreserver.com">support@chatpreserver.com</a></p>
+    <p>Chat Preserver is not affiliated with or endorsed by OpenAI or Anthropic. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic.</p>
+  </footer>
+</main>
+</body>
+</html>
