@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Chat Preserver FAQ</title>
-<meta name="description" content="Answers about Chat Preserver 3.0: the update and its new permissions, whole-account backups of ChatGPT and Claude, nightly schedules, versions and Find a file.">
+<meta name="description" content="Answers about Chat Preserver: whole-account backups of ChatGPT and Claude, choosing what to save, nightly schedules, versions, permissions and Find a file.">
 <link rel="canonical" href="https://chatpreserver.com/faq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chat Preserver">
 <meta property="og:title" content="Chat Preserver FAQ">
-<meta property="og:description" content="Answers about Chat Preserver 3.0: the update and its new permissions, whole-account backups of ChatGPT and Claude, nightly schedules, versions and Find a file.">
+<meta property="og:description" content="Answers about Chat Preserver: whole-account backups of ChatGPT and Claude, choosing what to save, nightly schedules, versions, permissions and Find a file.">
 <meta property="og:url" content="https://chatpreserver.com/faq/">
 <meta property="og:image" content="https://chatpreserver.com/social.png">
 <meta property="og:image:width" content="1400">
@@ -26,7 +26,7 @@
   <header class="top"><a href="../"><img src="../icon.svg" alt=""></a><a href="../">Chat Preserver</a></header>
 
   <h1 style="margin-top:32px">Questions and answers</h1>
-  <p class="sub">Chat Preserver 3.0: whole-account backups of ChatGPT and Claude, on a schedule.</p>
+  <p class="sub">Chat Preserver 3.1: backups of your ChatGPT and Claude accounts, on a schedule.</p>
 
   <ul class="toc">
     <li><a href="#start">Start here: your first backup</a></li>
@@ -81,6 +81,20 @@
 
   <h3>What does "Back up everything" save?</h3>
   <p>Every chat and project your account lists, with its messages, files and an offline reader for each chat, plus an index page for the whole backup. ChatGPT and Claude each get their own folder, "ChatGPT backup" and "Claude backup". Later backups save only chats that are new or changed.</p>
+
+  <h3 id="choose">Can I back up only some of my chats?</h3>
+  <p>Yes, with Pro. Press <strong>Choose what to save</strong> in Chat Preserver's settings, or on the first screen of a backup. Choose <strong>Only what I pick</strong>, check the chats and projects you want, and press Save choice. Scheduled backups and the ones you start yourself both use it.</p>
+  <ul>
+    <li><strong>New chats and projects:</strong> two boxes decide whether the ones you make later are saved too.</li>
+    <li><strong>ChatGPT projects:</strong> you can check a whole project or single chats inside it.</li>
+    <li><strong>Claude projects:</strong> a project is saved as a whole, with all its threads and shared files.</li>
+    <li><strong>Copies you already have:</strong> nothing is deleted when you uncheck a chat. Its saved copy stays and just isn't updated.</li>
+  </ul>
+  <p>ChatGPT and Claude each have their own choice. The backup's index page lists what you left out, so you can always tell it isn't the whole account.</p>
+
+  <h3 id="ai-ready">What is the AI-ready folder?</h3>
+  <p>A long chat is often too big to give to an AI in one go. Whole-account backups (Pro) add a folder named <strong>AI-ready</strong> next to each chat's newest saved copy. It holds the chat cut into pieces, in order, and <code>index.md</code>, which lists the dates, files and your messages in each piece. To continue an old chat in a new one, attach the index and the pieces you need.</p>
+  <p>The pieces are made on your computer. No AI is used and nothing is sent anywhere. Long output from the AI's tools is shortened in them; the full transcript has all of it. You can delete the folder, and the next backup makes it again.</p>
 
   <h3>What happens when a chat changes?</h3>
   <p>The chat is saved again in full, into a new folder named with the date and time, next to the earlier copy. In a folder you picked, Chat Preserver keeps the last 5 versions of each chat by default (you can keep all of them or only the newest), and removes an older version only after a newer one has been saved. In Downloads\Chat Preserver nothing is ever deleted, so every version stays until you remove it. The backup's index page links the most recent versions; older ones stay in their dated folders.</p>
