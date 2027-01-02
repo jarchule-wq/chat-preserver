@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Search or check a backup from the command line - Chat Preserver</title>
+<meta name="description" content="Commands for Windows, Mac and Linux that search the text and files of a Chat Preserver backup and check every file against its saved checksum.">
+<link rel="canonical" href="https://chatpreserver.com/command-line/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chat Preserver">
+<meta property="og:title" content="Search or check a backup from the command line">
+<meta property="og:description" content="Commands for Windows, Mac and Linux that search the text and files of a Chat Preserver backup and check every file against its saved checksum.">
+<meta property="og:url" content="https://chatpreserver.com/command-line/">
+<meta property="og:image" content="https://chatpreserver.com/social.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Chat Preserver: Back up your ChatGPT and Claude chats and files.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chatpreserver">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="faq">
+  <header class="top"><a href="../"><img src="../icon.svg" alt=""></a><a href="../">Chat Preserver</a></header>
+
+  <h1 style="margin-top:32px">Search or check a backup from the command line</h1>
+  <p class="sub">A backup is a folder of ordinary files, so the tools you already use can read it.</p>
+
+  <p>You don't need any of this to use Chat Preserver. The search box on a backup's index page finds files, and every saved chat has its own search. These commands are for when you want to search the text of every chat at once, make a list, or check the files yourself. They only read the backup, and nothing leaves your computer.</p>
+
+  <ul class="toc">
+    <li><a href="#folder">Open the backup folder</a></li>
+    <li><a href="#text">Search the text of every chat</a></li>
+    <li><a href="#files">List files by name or size</a></li>
+    <li><a href="#messages">Pull messages out of one chat</a></li>
+    <li><a href="#checksums">Check that no file has changed</a></li>
+  </ul>
+
+  <h2 id="folder">Open the backup folder</h2>
+  <p>Start in the folder that holds "ChatGPT backup" and "Claude backup". On Windows, open that folder in File Explorer, type <code>powershell</code> in the address bar and press Enter. On a Mac, open Terminal, type <code>cd</code> and a space, drag the folder in and press Return.</p>
+  <p>The commands use these files:</p>
+  <ul>
+    <li><strong>A .md file for each chat:</strong> the whole conversation as plain text.</li>
+    <li><strong>A .html file for each chat:</strong> the same conversation as the page you read.</li>
+    <li><strong>files.json</strong> in each account's folder: every file in the backup, with its chat, size and date. <strong>Back up everything</strong> makes this one; a chat saved by itself doesn't have it.</li>
+    <li><strong>SHA256SUMS.txt:</strong> the checksum of each file when it was saved.</li>
+  </ul>
+  <p>If you keep several versions of each chat, the same result can appear once for each version.</p>
+
+  <h2 id="text">Search the text of every chat</h2>
+  <p>This looks for the word <code>invoice</code> in every conversation and shows where it is. Put your own word or phrase in its place. Capital letters don't matter.</p>
+  <h3>Windows</h3>
+<pre><code>Get-ChildItem -Recurse -Filter *.md |
+  Where-Object FullName -notlike '*\AI-ready\*' |
+  Select-String -SimpleMatch 'invoice' |
+  Format-List Path, LineNumber, Line</code></pre>
+  <h3>Mac and Linux</h3>
+<pre><code>grep -rinF --include='*.md' --exclude-dir=AI-ready 'invoice' .</code></pre>
+
+  <h2 id="files">List files by name or size</h2>
+  <p>Windows can read files.json with nothing installed. For your Claude files, change <code>ChatGPT backup</code> to <code>Claude backup</code>. Sizes are in bytes.</p>
+  <h3>Windows</h3>
+  <p>Load the list first:</p>
+<pre><code>$files = (Get-Content 'ChatGPT backup\files.json' -Raw -Encoding UTF8 | ConvertFrom-Json).files</code></pre>
+  <p>Files with "invoice" in the name:</p>
+<pre><code>$files | Where-Object n -like '*invoice*' | Format-List n, w, b, d</code></pre>
+  <p>The 20 largest:</p>
+<pre><code>$files | Sort-Object b -Descending | Select-Object -First 20 b, n, w</code></pre>
+  <p>Files the backup lists but couldn't save, with the reason:</p>
+<pre><code>$files | Where-Object { -not $_.h } | Format-List n, w, x</code></pre>
+  <h3>Mac and Linux</h3>
+  <p>These use <a href="https://jqlang.org/download/">jq</a>, a free tool for reading JSON files. The same three lists:</p>
+<pre><code>jq -r --arg q invoice '.files[] | select(.n | ascii_downcase | contains($q)) | [.n, .w, .b, .d] | @tsv' 'ChatGPT backup/files.json'</code></pre>
+<pre><code>jq -r '.files | sort_by(-.b)[:20][] | [.b, .n, .w] | @tsv' 'ChatGPT backup/files.json'</code></pre>
+<pre><code>jq -r '.files[] | select((.h | length) == 0) | [.n, .w, .x] | @tsv' 'ChatGPT backup/files.json'</code></pre>
+  <p>In the first one, type the word in small letters. The short names in files.json are <code>n</code> for the file's name, <code>w</code> for the chat or project it came from, <code>k</code> for its kind, <code>b</code> for its size, <code>d</code> for its date, <code>h</code> for where it is in the backup and <code>x</code> for why it wasn't saved.</p>
+
+  <h2 id="messages">Pull messages out of one chat</h2>
+  <p>In the .html file, every message is marked with its number, its time and who wrote it. <a href="https://www.videlibri.de/xidel.html">Xidel</a> is a free tool that can pick messages out by those marks. Go into one chat's folder first and use the name of its .html file. The commands are the same on Windows, Mac and Linux.</p>
+  <p>Only what you wrote:</p>
+<pre><code>xidel -s "Budget review.html" -e "//article[@data-role='user']//div[@class='message-body']/normalize-space()"</code></pre>
+  <p>The number, time and author of every message that mentions "invoice":</p>
+<pre><code>xidel -s "Budget review.html" -e "//article[matches(., 'invoice', 'i')]/string-join((@data-sequence, .//time, @data-role, @id), ' | ')"</code></pre>
+  <p>The last part of each result starts with <code>message-</code>. To go straight to that message, open the chat in your browser and add <code>#</code> and that part to the end of the address.</p>
+  <p>Every web link in the chat, once each:</p>
+<pre><code>xidel -s "Budget review.html" -e "distinct-values(//div[@class='message-body']//a/@href[starts-with(., 'http')])"</code></pre>
+
+  <h2 id="checksums">Check that no file has changed</h2>
+  <p>This works out the checksum of each saved file again and compares it with the one written when the file was saved. It reads every byte, so a large backup takes a while.</p>
+  <h3>Windows</h3>
+<pre><code>$ok = 0; $bad = @()
+Get-ChildItem -Recurse -File -Filter SHA256SUMS.txt | ForEach-Object {
+  $base = $_.Directory
+  if ($base.Name -eq 'evidence') { $base = $base.Parent }
+  foreach ($line in Get-Content -LiteralPath $_.FullName -Encoding UTF8) {
+    if (-not $line.Trim()) { continue }
+    $want, $name = $line -split '  ', 2
+    $path = Join-Path $base.FullName $name
+    $have = (Get-FileHash -LiteralPath $path -ErrorAction SilentlyContinue).Hash
+    if ($have -eq $want) { $ok++ } else { $bad += $path }
+  }
+}
+"$ok files match, $($bad.Count) changed or missing"
+$bad</code></pre>
+  <p>It ends with a line such as "245 files match, 0 changed or missing", then names any file that doesn't match.</p>
+  <h3>Mac and Linux</h3>
+<pre><code>find . -name SHA256SUMS.txt | while IFS= read -r list; do
+  dir=$(dirname "$list")
+  [ "$(basename "$dir")" = evidence ] &amp;&amp; dir=$(dirname "$dir")
+  (cd "$dir" &amp;&amp; shasum -a 256 -c - 2&gt;/dev/null) &lt; "$list" |
+    while IFS= read -r line; do printf '%s/%s\n' "$dir" "$line"; done
+done &gt; ~/backup_check.txt
+grep -c ': OK$' ~/backup_check.txt
+grep -v ': OK$' ~/backup_check.txt</code></pre>
+  <p>The number is how many files match. Anything listed after it has changed or is missing. The full list is in <code>backup_check.txt</code> in your home folder.</p>
+  <p>One case looks like a problem and isn't. When a Claude chat has a file whose name is too long for the folder, Chat Preserver saves it under a shorter name in a folder called <code>_short</code>, and the checksum list still has the old name. In that chat, the renamed files, the .html and .md files and MANIFEST.json are reported even though nothing has changed since the save.</p>
+  <p>A match means the file is the same as when it was saved. It can't tell you whether a chat was complete in the first place; that is in the backup's own report and index page.</p>
+
+  <h2>Stuck on a command?</h2>
+  <p>Email <a href="mailto:support@chatpreserver.com">support@chatpreserver.com</a> with the command and the message it gave. Please leave out your chat text.</p>
+
+  <footer>
+    <p><a href="../">Home</a> · <a href="../pricing/">Pricing</a> · <a href="../faq/">FAQ</a> · <a href="../whats-new/">What's new</a> · <a href="../refunds/">Refunds</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · Contact: <a href="mailto:support@chatpreserver.com">support@chatpreserver.com</a></p>
+    <p>Chat Preserver is not affiliated with or endorsed by OpenAI or Anthropic. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic.</p>
+  </footer>
+</main>
+</body>
+</html>
