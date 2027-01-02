@@ -115,7 +115,13 @@ done &gt; ~/backup_check.txt
 grep -c ': OK$' ~/backup_check.txt
 grep -v ': OK$' ~/backup_check.txt</code></pre>
   <p>The number is how many files match. Anything listed after it has changed or is missing. The full list is in <code>backup_check.txt</code> in your home folder.</p>
-  <p>One case looks like a problem and isn't. When a Claude chat has a file whose name is too long for the folder, Chat Preserver saves it under a shorter name in a folder called <code>_short</code>, and the checksum list still has the old name. In that chat, the renamed files, the .html and .md files and MANIFEST.json are reported even though nothing has changed since the save.</p>
+  <p>A file on that list isn't always damaged. In backups made so far, these are reported even though nothing has been lost:</p>
+  <ul>
+    <li><strong>Files with very long names.</strong> Chat Preserver saves them under a shorter name, sometimes in a folder called <code>_short</code>, and the checksum list keeps the original name.</li>
+    <li><strong>The .html, .md and MANIFEST.json of a Claude chat that has a <code>_short</code> folder.</strong> They are updated to point to the shorter names after their checksums are written.</li>
+    <li><strong>Your own checksum lists.</strong> If one of your projects holds a file called SHA256SUMS.txt, it is checked too.</li>
+  </ul>
+  <p>So first look in the same folder, and in <code>_short</code>, for a file whose name starts the same way. If you can't find it, look in the chat's other saved versions, or email us.</p>
   <p>A match means the file is the same as when it was saved. It can't tell you whether a chat was complete in the first place; that is in the backup's own report and index page.</p>
 
   <h2>Stuck on a command?</h2>
